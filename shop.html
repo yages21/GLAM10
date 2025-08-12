@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop | GlamBeauty</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffe4e1, #ffb6c1);
+      color: #333;
+    }
+
+    .dark-mode {
+      background-color: #222;
+      color: #f2f3f2;
+    }
+
+    header {
+      background-color: #ff69b4;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 1000;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .category-grid, .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .product {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 220px;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .product p {
+      margin: 8px 0;
+    }
+
+    .product button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .product button:hover {
+      background-color: #ff1493;
+    }
+
+    footer {
+      background-color: #ff69b4;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    button.toggle-mode {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+   <script>
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    alert("Please log in to access this page.");
+    window.location.href = "login.html";
+  }
+</script>
+  <button onclick="toggleDarkMode()">🌓 Dark Mode</button>
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+
+  <header>
+  
+    <div id="toast" class="toast">Item added to wishlist!</div>
+    <div class="logo">GlamBeauty</div>
+    <nav>
+      <a href="Index.html">Home</a>
+      <a href="SHOP.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="CART.HTML 2.html">Cart</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <button onclick="logout()">Logout</button>
+<script>
+  function logout() {
+    localStorage.removeItem("isLoggedIn");
+    alert("Logged out!");
+    window.location.href = "login.html";
+  }
+  </script>
+  </header>
+
+  <section class="categories">
+    <h2>Makeup Categories</h2>
+    <div class="category-grid">
+      <div class="category"><a href="#face"><strong>Face</strong></a></div>
+      <div class="category"><a href="#eyes"><strong>Eyes</strong></a></div>
+      <div class="category"><a href="#lips"><strong>Lips</strong></a></div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <h2>All Products</h2>
+
+    <!-- FACE PRODUCTS -->
+    <div class="category-section" id="face">
+      <h3>✨ Face Products</h3>
+      <div class="product-grid">
+        <div class="product">
+          <img src="FOUNDATION.jpg" alt="Foundation">
+          <p>Rare Beauty Foundation</p>
+          <p>RM 150</p>
+          <button class="add-to-wishlist"
+            data-product="Rare Beauty Foundation"
+            data-image="FOUNDATION.jpg"
+            data-price="RM 150">Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="CONCE.jpeg.jpg" alt="Concealer">
+          <p>Concealer</p>
+          <p>RM 95.90</p>
+          <button class="add-to-wishlist"
+            data-product="Concealer"
+            data-image="CONCE.jpeg.jpg"
+            data-price="RM 95.90">Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="Blushes.jpg" alt="Blush">
+          <p>Blush</p>
+          <p>RM 75.90</p>
+          <button class="add-to-wishlist"
+            data-product="Blush"
+            data-image="Blushes.jpg"
+            data-price="RM 75.90">Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="Setting Powders.webp" alt="Setting Powder">
+          <p>Setting Powder</p>
+          <p>RM 65.60</p>
+          <button class="add-to-wishlist"
+            data-product="Setting Powder"
+            data-image="Setting Powders.webp"
+            data-price="RM 65.60">Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="Makeup Removers.jpg" alt="Remover">
+          <p>Makeup Remover</p>
+          <p>RM 125</p>
+          <button class="add-to-wishlist"
+            data-product="Makeup Remover"
+            data-image="Makeup Removers.jpg"
+            data-price="RM 125">Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="Setting Sprays.webp" alt="Setting Spray">
+          <p>Setting Spray</p>
+          <p>RM 55.20</p>
+          <button class="add-to-wishlist"
+            data-product="Setting Spray"
+            data-image="Setting Sprays.webp"
+            data-price="RM 55.20">Add to Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EYE PRODUCTS -->
+    <div class="category-section" id="eyes">
+      <h3>👁️ Eye Products</h3>
+      <div class="product-grid">
+        <div class="product">
+          <img src="Eyeshadow Palettes.JPG" alt="Eyeshadow">
+          <p>Eyeshadow Palette</p>
+          <p>RM 99.90</p>
+          <button class="add-to-wishlist"
+            data-product="Eyeshadow Palette"
+            data-image="Eyeshadow Palettes.JPG"
+            data-price="RM 99.90">Add to Wishlist</button>
+        </div>
+        <div class="product">
+          <img src="Mascara.jpg" alt="Mascara">
+          <p>Mascara</p>
+          <p>RM 20</p>
+          <button class="add-to-wishlist"
+            data-product="Mascara"
+            data-image="Mascara.jpg"
+            data-price="RM 20">Add to Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIP PRODUCTS -->
+    <div class="category-section" id="lips">
+      <h3>💄 Lip Products</h3>
+      <div class="product-grid">
+        <div class="product">
+          <img src="LIPSTICK.jpg" alt="Lipstick">
+          <p>Huda Beauty Lipstick</p>
+          <p>RM 74.20</p>
+          <button class="add-to-wishlist"
+            data-product="Huda Beauty Lipstick"
+            data-image="LIPSTICK.jpg"
+            data-price="RM 74.20">Add to Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+  // Handle Add to Wishlist button clicks
+  document.querySelectorAll('.add-to-wishlist').forEach(button => {
+    button.addEventListener('click', () => {
+      const name = button.getAttribute('data-product');
+      const image = button.getAttribute('data-image');
+      const price = button.getAttribute('data-price');
+
+      const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      wishlist.push({ name, image, price });
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+
+      showToast(`${name} added to wishlist!`);
+    });
+  });
+
+  // Show toast notification
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2000);
+  }
+</script>
+
+  <footer>
+    <p>&copy; 2025 GlamBeauty. All rights reserved.</p>

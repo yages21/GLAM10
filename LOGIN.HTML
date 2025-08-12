@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account | GlamBeauty</title>
+   <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffe4e1, #ffb6c1);
+      color: hsl(0, 100%, 3%);
+    }
+header {
+      background-color: #ff69b4;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .register-card {
+      max-width: 300px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .register-card h2 {
+      text-align: center;
+      color: #ff69b4;
+      margin-bottom: 15px;
+    }
+
+    .register-card input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .register-card button {
+      width: 100%;
+      padding: 10px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .register-card button:hover {
+      background-color: #ff1493;
+    }
+
+    .extra-links, .social-login {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    .extra-links a {
+      color: #ff69b4;
+      text-decoration: none;
+    }
+
+    .social-login img {
+      width: 30px;
+      margin: 0 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #ff69b4;
+      color: white;
+      font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="toggleDarkMode()">🌓 Dark Mode</button>
+  <script>
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+</script>
+
+  <header> <div class="logo">GlamBeauty</div>
+    <nav>
+      <a href="Index.html">Home</a>
+      <a href="SHOP.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="CART.HTML 2.html">Cart</a>
+      <a href="LOGIN.HTML">Login</a>
+     </nav>
+
+  </header>
+
+  <div class="register-card">
+    <h2>Create Account</h2>
+    <form onsubmit="handleRegister(event)">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirm" placeholder="Confirm Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="extra-links">
+      <a href="login.html">Already have an account?</a>
+    </div>
+
+    <div class="social-login">
+      <p>Or sign up with:</p>
+      <img src="google_logo_icon_169090.png" alt="Google" onclick="loginWithGoogle()">
+      <img src="facebook-circle-icon-for-web-design-free-png.webp" alt="Facebook" onclick="loginWithFacebook()">
+    </div>
+  </div>
+
+  <footer>&copy; 2025 GlamBeauty. All rights reserved.</footer>
+
+  <script>
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return;
+      }
+      localStorage.setItem("isLoggedIn", "true");
+      alert(`Welcome, ${name}!`);
+      window.location.href = "shop.html";
+    }
+
+    function loginWithGoogle() {
+      localStorage.setItem("isLoggedIn", "true");
+      alert("Signed up with Google!");
+      window.location.href = "shop.html";
+    }
+
+    function loginWithFacebook() {
+      localStorage.setItem("isLoggedIn", "true");
+      alert("Signed up with Facebook!");
+      window.location.href = "shop.html";
+    }
+  </script>
+  
+
+</body>
+</html>
